@@ -7,184 +7,90 @@
 <title>My School Desk - Task Priority</title>
 <style>
 :root {
-  --bg:#f4f6fb;
-  --card:#ffffff;
-  --text:#202638;
-  --muted:#778096;
-  --blue:#536dfe;
-  --line:#e7eaf1;
+  --bg:#f4f6fb; --card:#ffffff; --text:#202638;
+  --muted:#778096; --blue:#536dfe; --line:#e7eaf1;
 }
 * {box-sizing:border-box}
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+  margin:0; font-family:Arial,sans-serif;
+  background:var(--bg); color:var(--text);
 }
 header {
-  background:#202b49;
-  color:white;
-  padding:27px 7%;
+  background:#202b49; color:white; padding:27px 7%;
 }
 header h1 {margin:0 0 7px;font-size:25px}
 header p {margin:0;color:#c4cce0;font-size:14px}
 main {max-width:1100px;margin:28px auto;padding:0 18px}
 .summary {
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:10px;
-  margin-bottom:22px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:13px;margin-bottom:22px;
 }
 .stat,.panel,.priority-box {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:17px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:17px;
 }
-.stat strong {
-  display:block;
-  font-size:27px;
-  margin-top:8px;
-}
+.stat strong {display:block;font-size:27px;margin-top:8px}
 .stat span {font-size:13px;color:var(--muted)}
 .panel {margin-bottom:22px}
 h2 {font-size:18px;margin:0 0 16px}
-form {
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:12px;
-}
+form {display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
 input,select,button {
-  font:inherit;
-  border-radius:8px;
-  padding:12px;
+  font:inherit;border-radius:8px;padding:12px;
 }
 input,select {
-  border:1px solid var(--line);
-  background:white;
-  color:var(--text);
-  min-width:0;
+  border:1px solid var(--line);background:white;
+  color:var(--text);min-width:0;
 }
 #taskName {grid-column:span 2}
 #description {grid-column:span 3}
 button {
-  border:0;
-  background:var(--blue);
-  color:white;
-  cursor:pointer;
-  font-weight:bold;
+  border:0;background:var(--blue);color:white;
+  cursor:pointer;font-weight:bold;
 }
 #saveBtn {grid-column:span 3}
 button:hover {opacity:.88}
 .toolbar {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  margin-bottom:16px;
+  display:flex;gap:10px;flex-wrap:wrap;
+  justify-content:space-between;margin-bottom:16px;
 }
 .toolbar input {flex:1;min-width:160px}
 .columns {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  align-items:start;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;align-items:start;
 }
 .priority-box {padding:14px;min-height:180px}
-.priority-box h2 {
-  display:flex;
-  justify-content:space-between;
-}
+.priority-box h2 {display:flex;justify-content:space-between}
 .high h2 {color:#dc4545}
 .medium h2 {color:#d28a19}
 .low h2 {color:#249568}
 .task {
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:13px;
-  margin-bottom:10px;
-  background:white;
+  border:1px solid var(--line);border-radius:10px;
+  padding:13px;margin-bottom:10px;background:white;
 }
-.task-title {
-  font-weight:bold;
-  overflow-wrap:anywhere;
-}
-.task-desc {
-  font-size:13px;
-  color:var(--muted);
-  margin-top:7px;
-  white-space:pre-wrap;
-}
-.task-date {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:9px;
-}
-.deadline-status {
-  display:inline-block;
-  padding:5px 8px;
-  border-radius:6px;
-  font-size:11px;
-  font-weight:bold;
-  margin-top:9px;
-}
-.status-overdue {background:#fee2e2;color:#b91c1c}
-.status-soon {background:#fef3c7;color:#92400e}
-.status-safe {background:#dcfce7;color:#166534}
-.status-none {background:#edf0f5;color:#64748b}
-.task-actions {
-  display:flex;
-  gap:7px;
-  margin-top:12px;
-  flex-wrap:wrap;
-}
-.task-actions button {
-  font-size:12px;
-  padding:8px 10px;
-}
+.task.done {opacity:.58}
+.task.done .task-title {text-decoration:line-through}
+.task-title {font-weight:bold;overflow-wrap:anywhere}
+.task-desc {font-size:13px;color:var(--muted);margin-top:7px;white-space:pre-wrap}
+.task-date {font-size:12px;color:var(--muted);margin-top:9px}
+.task-actions {display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.task-actions button {font-size:12px;padding:8px 10px}
 .task-actions .edit {background:#64748b}
 .task-actions .delete {background:#dc4545}
 .task-actions .complete {background:#249568}
-.task-actions .restore {background:#536dfe}
-.empty {
-  font-size:13px;
-  color:var(--muted);
-  text-align:center;
-  padding:20px 5px;
-}
-.completed-list .task {opacity:.75}
-.completed-list .task-title {text-decoration:line-through}
-.section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.section-heading span {
-  color:var(--muted);
-  font-size:13px;
-}
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:25px;
-}
-@media(max-width:850px) {
+.empty {font-size:13px;color:var(--muted);text-align:center;padding:20px 5px}
+footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px) {
   .columns {grid-template-columns:1fr}
-  .summary {grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:450px) {
-  main {padding:0 12px}
   .summary {gap:8px}
   .stat {padding:12px}
-  .stat strong {font-size:23px}
+  .stat strong {font-size:22px}
   form {grid-template-columns:1fr 1fr}
   #taskName,#description,#saveBtn {grid-column:span 2}
 }
 </style>
 </head>
-
 <body>
+
 <header>
   <h1>My School Desk</h1>
   <p>Task Priority Management · Atur tugasmu dengan lebih terarah.</p>
@@ -203,14 +109,6 @@ footer {
     <div class="stat">
       <span>Prioritas Rendah</span>
       <strong id="lowCount">0</strong>
-    </div>
-    <div class="stat">
-      <span>Tugas Aktif</span>
-      <strong id="activeCount">0</strong>
-    </div>
-    <div class="stat">
-      <span>Tugas Selesai</span>
-      <strong id="doneCount">0</strong>
     </div>
   </section>
 
@@ -252,29 +150,13 @@ footer {
       <div id="lowList"></div>
     </div>
   </section>
-
-  <section class="panel completed-list" style="margin-top:22px">
-    <div class="section-heading">
-      <h2>Tugas Selesai</h2>
-      <span id="completedTotal">0 tugas</span>
-    </div>
-    <div id="completedList"></div>
-  </section>
 </main>
 
 <footer>My School Desk · Task Priority Management</footer>
 
 <script>
 const STORAGE_KEY = "mySchoolDeskPriorityV2";
-let tasks = [];
-
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  tasks = Array.isArray(saved) ? saved : [];
-} catch {
-  tasks = [];
-}
-
+let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 let editingId = null;
 
 const form = document.getElementById("taskForm");
@@ -289,98 +171,9 @@ function saveData() {
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
   })[char]);
-}
-
-function todayString() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth()+1).padStart(2,"0");
-  const d = String(now.getDate()).padStart(2,"0");
-  return `${y}-${m}-${d}`;
-}
-
-function daysUntil(date) {
-  const today = new Date(todayString()+"T00:00:00");
-  const target = new Date(date+"T00:00:00");
-  return Math.round((target-today)/86400000);
-}
-
-function deadlineInfo(task) {
-  if (!task.deadline) {
-    return {label:"Tanpa deadline",className:"status-none"};
-  }
-
-  const days = daysUntil(task.deadline);
-  const formatted = new Date(task.deadline+"T00:00:00")
-    .toLocaleDateString("id-ID");
-
-  if (days < 0) {
-    return {
-      label:`Terlambat ${Math.abs(days)} hari · ${formatted}`,
-      className:"status-overdue"
-    };
-  }
-
-  if (days === 0) {
-    return {
-      label:`Deadline hari ini · ${formatted}`,
-      className:"status-overdue"
-    };
-  }
-
-  if (days <= 3) {
-    return {
-      label:`Deadline ${days} hari lagi · ${formatted}`,
-      className:"status-soon"
-    };
-  }
-
-  return {
-    label:`Deadline ${formatted}`,
-    className:"status-safe"
-  };
-}
-
-function sortByDeadline(a,b) {
-  if (!a.deadline && !b.deadline) return 0;
-  if (!a.deadline) return 1;
-  if (!b.deadline) return -1;
-  return a.deadline.localeCompare(b.deadline);
-}
-
-function createTaskCard(task, isDone=false) {
-  const card = document.createElement("div");
-  card.className = "task";
-
-  const info = deadlineInfo(task);
-  const description = task.description
-    ? `<div class="task-desc">${escapeHTML(task.description)}</div>`
-    : "";
-
-  card.innerHTML = `
-    <div class="task-title">${escapeHTML(task.name)}</div>
-    ${description}
-    <div class="deadline-status ${info.className}">
-      ${escapeHTML(info.label)}
-    </div>
-    <div class="task-actions">
-      ${
-        isDone
-        ? `<button class="restore" data-action="restore" data-id="${escapeHTML(task.id)}">Aktifkan kembali</button>`
-        : `<button class="complete" data-action="toggle" data-id="${escapeHTML(task.id)}">Selesaikan</button>`
-      }
-      <button class="edit" data-action="edit" data-id="${escapeHTML(task.id)}">Edit</button>
-      <button class="delete" data-action="delete" data-id="${escapeHTML(task.id)}">Hapus</button>
-    </div>
-  `;
-
-  return card;
 }
 
 function render() {
@@ -393,86 +186,62 @@ function render() {
     low: document.getElementById("lowList")
   };
 
-  const completedList = document.getElementById("completedList");
-  Object.values(groups).forEach(el => el.innerHTML = "");
-  completedList.innerHTML = "";
-
-  const activeTasks = tasks.filter(t => !t.done);
-  const doneTasks = tasks.filter(t => t.done);
-
   const counts = {high:0,medium:0,low:0};
+  Object.values(groups).forEach(el => el.innerHTML = "");
 
-  activeTasks.forEach(task => {
-    if (counts[task.priority] !== undefined) {
-      counts[task.priority]++;
-    }
+  tasks.forEach(task => {
+    if (task.name.toLowerCase().includes(search) === false) return;
+    if (filter === "active" && task.done) return;
+    if (filter === "done" && !task.done) return;
+
+    counts[task.priority]++;
+    const card = document.createElement("div");
+    card.className = "task" + (task.done ? " done" : "");
+
+    const dateText = task.deadline
+      ? "Deadline: " + new Date(task.deadline + "T00:00:00").toLocaleDateString("id-ID")
+      : "Tanpa deadline";
+
+    card.innerHTML = `
+      <div class="task-title">${escapeHTML(task.name)}</div>
+      ${task.description ? `<div class="task-desc">${escapeHTML(task.description)}</div>` : ""}
+      <div class="task-date">${dateText}</div>
+      <div class="task-actions">
+        <button class="complete" data-action="toggle" data-id="${task.id}">
+          ${task.done ? "Batalkan selesai" : "Selesaikan"}
+        </button>
+        <button class="edit" data-action="edit" data-id="${task.id}">Edit</button>
+        <button class="delete" data-action="delete" data-id="${task.id}">Hapus</button>
+      </div>
+    `;
+    groups[task.priority].appendChild(card);
   });
 
-  document.getElementById("highCount").textContent = counts.high;
-  document.getElementById("mediumCount").textContent = counts.medium;
-  document.getElementById("lowCount").textContent = counts.low;
-  document.getElementById("activeCount").textContent = activeTasks.length;
-  document.getElementById("doneCount").textContent = doneTasks.length;
-
-  document.getElementById("highTotal").textContent = counts.high;
-  document.getElementById("mediumTotal").textContent = counts.medium;
-  document.getElementById("lowTotal").textContent = counts.low;
-  document.getElementById("completedTotal").textContent =
-    doneTasks.length + " tugas";
-
-  const visibleActive = activeTasks
-    .filter(t => t.name.toLowerCase().includes(search))
-    .filter(t => filter !== "done")
-    .sort(sortByDeadline);
-
-  visibleActive.forEach(task => {
-    const group = groups[task.priority];
-    if (group) group.appendChild(createTaskCard(task));
-  });
-
-  Object.keys(groups).forEach(key => {
+  ["high","medium","low"].forEach(key => {
     if (!groups[key].children.length) {
-      groups[key].innerHTML =
-        '<div class="empty">Belum ada tugas.</div>';
+      groups[key].innerHTML = '<div class="empty">Belum ada tugas.</div>';
     }
+    document.getElementById(key + "Count").textContent = counts[key];
+    document.getElementById(key + "Total").textContent = counts[key];
   });
-
-  const visibleDone = doneTasks
-    .filter(t => t.name.toLowerCase().includes(search))
-    .filter(t => filter !== "active")
-    .sort(sortByDeadline);
-
-  visibleDone.forEach(task => {
-    completedList.appendChild(createTaskCard(task,true));
-  });
-
-  if (!completedList.children.length) {
-    completedList.innerHTML =
-      '<div class="empty">Belum ada tugas yang selesai.</div>';
-  }
 }
 
 form.addEventListener("submit", event => {
   event.preventDefault();
-
   const name = nameInput.value.trim();
   if (!name) return;
 
   if (editingId !== null) {
     const task = tasks.find(t => t.id === editingId);
-
     if (task) {
       task.name = name;
       task.priority = priorityInput.value;
       task.deadline = deadlineInput.value;
       task.description = descriptionInput.value.trim();
     }
-
     editingId = null;
-    document.getElementById("formTitle").textContent =
-      "Tambah Tugas Baru";
-    document.getElementById("saveBtn").textContent =
-      "+ Tambahkan Tugas";
+    document.getElementById("formTitle").textContent = "Tambah Tugas Baru";
+    document.getElementById("saveBtn").textContent = "+ Tambahkan Tugas";
   } else {
     tasks.push({
       id: Date.now().toString(),
@@ -480,7 +249,7 @@ form.addEventListener("submit", event => {
       priority: priorityInput.value,
       deadline: deadlineInput.value,
       description: descriptionInput.value.trim(),
-      done:false
+      done: false
     });
   }
 
@@ -490,10 +259,7 @@ form.addEventListener("submit", event => {
   render();
 });
 
-document.querySelector(".columns").addEventListener("click", handleAction);
-document.getElementById("completedList").addEventListener("click", handleAction);
-
-function handleAction(event) {
+document.querySelector(".columns").addEventListener("click", event => {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
 
@@ -501,19 +267,16 @@ function handleAction(event) {
   const task = tasks.find(t => t.id === id);
   if (!task) return;
 
-  const action = button.dataset.action;
-
-  if (action === "toggle" || action === "restore") {
-    task.done = action === "toggle";
+  if (button.dataset.action === "toggle") {
+    task.done = !task.done;
   }
 
-  if (action === "edit") {
+  if (button.dataset.action === "edit") {
     editingId = id;
     nameInput.value = task.name;
     priorityInput.value = task.priority;
     deadlineInput.value = task.deadline || "";
     descriptionInput.value = task.description || "";
-
     document.getElementById("formTitle").textContent = "Edit Tugas";
     document.getElementById("saveBtn").textContent = "Simpan Perubahan";
     nameInput.focus();
@@ -521,27 +284,23 @@ function handleAction(event) {
     return;
   }
 
-  if (action === "delete") {
+  if (button.dataset.action === "delete") {
     if (!confirm("Yakin ingin menghapus tugas ini?")) return;
-
     tasks = tasks.filter(t => t.id !== id);
-
     if (editingId === id) {
       editingId = null;
       form.reset();
-      document.getElementById("formTitle").textContent =
-        "Tambah Tugas Baru";
-      document.getElementById("saveBtn").textContent =
-        "+ Tambahkan Tugas";
+      document.getElementById("formTitle").textContent = "Tambah Tugas Baru";
+      document.getElementById("saveBtn").textContent = "+ Tambahkan Tugas";
     }
   }
 
   saveData();
   render();
-}
+});
 
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("filter").addEventListener("change",render);
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("filter").addEventListener("change", render);
 
 render();
 </script>
