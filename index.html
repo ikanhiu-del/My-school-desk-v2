@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My School Desk - Task Priority</title>
+<style>
+:root {
+  --bg:#f4f6fb; --card:#ffffff; --text:#202638;
+  --muted:#778096; --blue:#536dfe; --line:#e7eaf1;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; font-family:Arial,sans-serif;
+  background:var(--bg); color:var(--text);
+}
+header {
+  background:#202b49; color:white; padding:27px 7%;
+}
+header h1 {margin:0 0 7px;font-size:25px}
+header p {margin:0;color:#c4cce0;font-size:14px}
+main {max-width:1100px;margin:28px auto;padding:0 18px}
+.summary {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:13px;margin-bottom:22px;
+}
+.stat,.panel,.priority-box {
+  background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:17px;
+}
+.stat strong {display:block;font-size:27px;margin-top:8px}
+.stat span {font-size:13px;color:var(--muted)}
+.panel {margin-bottom:22px}
+h2 {font-size:18px;margin:0 0 16px}
+form {display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+input,select,button {
+  font:inherit;border-radius:8px;padding:12px;
+}
+input,select {
+  border:1px solid var(--line);background:white;
+  color:var(--text);min-width:0;
+}
+#taskName {grid-column:span 2}
+#description {grid-column:span 3}
+button {
+  border:0;background:var(--blue);color:white;
+  cursor:pointer;font-weight:bold;
+}
+#saveBtn {grid-column:span 3}
+button:hover {opacity:.88}
+.toolbar {
+  display:flex;gap:10px;flex-wrap:wrap;
+  justify-content:space-between;margin-bottom:16px;
+}
+.toolbar input {flex:1;min-width:160px}
+.columns {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;align-items:start;
+}
+.priority-box {padding:14px;min-height:180px}
+.priority-box h2 {display:flex;justify-content:space-between}
+.high h2 {color:#dc4545}
+.medium h2 {color:#d28a19}
+.low h2 {color:#249568}
+.task {
+  border:1px solid var(--line);border-radius:10px;
+  padding:13px;margin-bottom:10px;background:white;
+}
+.task.done {opacity:.58}
+.task.done .task-title {text-decoration:line-through}
+.task-title {font-weight:bold;overflow-wrap:anywhere}
+.task-desc {font-size:13px;color:var(--muted);margin-top:7px;white-space:pre-wrap}
+.task-date {font-size:12px;color:var(--muted);margin-top:9px}
+.task-actions {display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.task-actions button {font-size:12px;padding:8px 10px}
+.task-actions .edit {background:#64748b}
+.task-actions .delete {background:#dc4545}
+.task-actions .complete {background:#249568}
+.empty {font-size:13px;color:var(--muted);text-align:center;padding:20px 5px}
+footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px) {
+  .columns {grid-template-columns:1fr}
+  .summary {gap:8px}
+  .stat {padding:12px}
+  .stat strong {font-size:22px}
+  form {grid-template-columns:1fr 1fr}
+  #taskName,#description,#saveBtn {grid-column:span 2}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My School Desk</h1>
+  <p>Task Priority Management · Atur tugasmu dengan lebih terarah.</p>
+</header>
+
+<main>
+  <section class="summary">
+    <div class="stat">
+      <span>Prioritas Tinggi</span>
+      <strong id="highCount">0</strong>
+    </div>
+    <div class="stat">
+      <span>Prioritas Sedang</span>
+      <strong id="mediumCount">0</strong>
+    </div>
+    <div class="stat">
+      <span>Prioritas Rendah</span>
+      <strong id="lowCount">0</strong>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="formTitle">Tambah Tugas Baru</h2>
+    <form id="taskForm">
+      <input id="taskName" placeholder="Nama tugas..." required>
+      <select id="priority">
+        <option value="high">Prioritas Tinggi</option>
+        <option value="medium" selected>Prioritas Sedang</option>
+        <option value="low">Prioritas Rendah</option>
+      </select>
+      <input id="deadline" type="date">
+      <input id="description" placeholder="Keterangan tugas (opsional)">
+      <button id="saveBtn" type="submit">+ Tambahkan Tugas</button>
+    </form>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" placeholder="Cari nama tugas...">
+    <select id="filter">
+      <option value="all">Semua status</option>
+      <option value="active">Belum selesai</option>
+      <option value="done">Sudah selesai</option>
+    </select>
+  </div>
+
+  <section class="columns">
+    <div class="priority-box high">
+      <h2>Tinggi <span id="highTotal">0</span></h2>
+      <div id="highList"></div>
+    </div>
+    <div class="priority-box medium">
+      <h2>Sedang <span id="mediumTotal">0</span></h2>
+      <div id="mediumList"></div>
+    </div>
+    <div class="priority-box low">
+      <h2>Rendah <span id="lowTotal">0</span></h2>
+      <div id="lowList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>My School Desk · Task Priority Management</footer>
+
+<script>
+const STORAGE_KEY = "mySchoolDeskPriorityV2";
+let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let editingId = null;
+
+const form = document.getElementById("taskForm");
+const nameInput = document.getElementById("taskName");
+const priorityInput = document.getElementById("priority");
+const deadlineInput = document.getElementById("deadline");
+const descriptionInput = document.getElementById("description");
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function render() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const filter = document.getElementById("filter").value;
+
+  const groups = {
+    high: document.getElementById("highList"),
+    medium: document.getElementById("mediumList"),
+    low: document.getElementById("lowList")
+  };
+
+  const counts = {high:0,medium:0,low:0};
+  Object.values(groups).forEach(el => el.innerHTML = "");
+
+  tasks.forEach(task => {
+    if (task.name.toLowerCase().includes(search) === false) return;
+    if (filter === "active" && task.done) return;
+    if (filter === "done" && !task.done) return;
+
+    counts[task.priority]++;
+    const card = document.createElement("div");
+    card.className = "task" + (task.done ? " done" : "");
+
+    const dateText = task.deadline
+      ? "Deadline: " + new Date(task.deadline + "T00:00:00").toLocaleDateString("id-ID")
+      : "Tanpa deadline";
+
+    card.innerHTML = `
+      <div class="task-title">${escapeHTML(task.name)}</div>
+      ${task.description ? `<div class="task-desc">${escapeHTML(task.description)}</div>` : ""}
+      <div class="task-date">${dateText}</div>
+      <div class="task-actions">
+        <button class="complete" data-action="toggle" data-id="${task.id}">
+          ${task.done ? "Batalkan selesai" : "Selesaikan"}
+        </button>
+        <button class="edit" data-action="edit" data-id="${task.id}">Edit</button>
+        <button class="delete" data-action="delete" data-id="${task.id}">Hapus</button>
+      </div>
+    `;
+    groups[task.priority].appendChild(card);
+  });
+
+  ["high","medium","low"].forEach(key => {
+    if (!groups[key].children.length) {
+      groups[key].innerHTML = '<div class="empty">Belum ada tugas.</div>';
+    }
+    document.getElementById(key + "Count").textContent = counts[key];
+    document.getElementById(key + "Total").textContent = counts[key];
+  });
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const name = nameInput.value.trim();
+  if (!name) return;
+
+  if (editingId !== null) {
+    const task = tasks.find(t => t.id === editingId);
+    if (task) {
+      task.name = name;
+      task.priority = priorityInput.value;
+      task.deadline = deadlineInput.value;
+      task.description = descriptionInput.value.trim();
+    }
+    editingId = null;
+    document.getElementById("formTitle").textContent = "Tambah Tugas Baru";
+    document.getElementById("saveBtn").textContent = "+ Tambahkan Tugas";
+  } else {
+    tasks.push({
+      id: Date.now().toString(),
+      name,
+      priority: priorityInput.value,
+      deadline: deadlineInput.value,
+      description: descriptionInput.value.trim(),
+      done: false
+    });
+  }
+
+  saveData();
+  form.reset();
+  priorityInput.value = "medium";
+  render();
+});
+
+document.querySelector(".columns").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const task = tasks.find(t => t.id === id);
+  if (!task) return;
+
+  if (button.dataset.action === "toggle") {
+    task.done = !task.done;
+  }
+
+  if (button.dataset.action === "edit") {
+    editingId = id;
+    nameInput.value = task.name;
+    priorityInput.value = task.priority;
+    deadlineInput.value = task.deadline || "";
+    descriptionInput.value = task.description || "";
+    document.getElementById("formTitle").textContent = "Edit Tugas";
+    document.getElementById("saveBtn").textContent = "Simpan Perubahan";
+    nameInput.focus();
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+
+  if (button.dataset.action === "delete") {
+    if (!confirm("Yakin ingin menghapus tugas ini?")) return;
+    tasks = tasks.filter(t => t.id !== id);
+    if (editingId === id) {
+      editingId = null;
+      form.reset();
+      document.getElementById("formTitle").textContent = "Tambah Tugas Baru";
+      document.getElementById("saveBtn").textContent = "+ Tambahkan Tugas";
+    }
+  }
+
+  saveData();
+  render();
+});
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("filter").addEventListener("change", render);
+
+render();
+</script>
+</body>
+</html>
